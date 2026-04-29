@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomša Autoškola — Rezervácia kurzu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ec;
+    --red: #d62b2b;
+    --red-dark: #a81f1f;
+    --gray: #1e1e1e;
+    --mid: #3a3a3a;
+    --muted: #888;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  body a { color: inherit; text-decoration: none; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    opacity: 1 !important;
+  }
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 45%, rgba(214,43,43,0.14), transparent),
+      radial-gradient(ellipse 40% 60% at 20% 75%, rgba(214,43,43,0.08), transparent);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.2rem;
+    display: inline-flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px;
+    background: var(--red);
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.2rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.8rem;
+  }
+  h1 em { font-style: normal; color: var(--red); }
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,242,236,0.7);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary, .btn-outline {
+    padding: 0.95rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s;
+  }
+  .btn-primary { background: var(--red); color: var(--white); border: none; }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(245,242,236,0.25);
+    color: var(--white);
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-1px); }
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .hero-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 3rem 2.5rem;
+    width: 340px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+  .hero-card-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing:0.15em; color: var(--red); margin-bottom:1.8rem; }
+  .stat-row { display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.07); padding:0.9rem 0; }
+  .stat-row:last-of-type { border-bottom:none; }
+  .stat-label { font-size:0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing:0.06em; }
+  .stat-value { font-weight:500; font-size:0.95rem; }
+  .badge { display:inline-flex; align-items:center; gap:0.4rem; background:rgba(214,43,43,0.15); border:1px solid rgba(214,43,43,0.3); color:#f08080; font-size:0.75rem; font-weight:500; padding:0.3rem 0.7rem; border-radius:20px; margin-top:1.5rem; }
+  .badge::before { content:'●'; font-size:0.5rem; animation:pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3;} }
+  section { padding: 6rem 4rem; }
+  .section-label { font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color: var(--red); margin-bottom:0.8rem; display:flex; align-items:center; gap:0.6rem; }
+  .section-label::before { content:''; display:inline-block; width:24px; height:1px; background:var(--red); }
+  h2 { font-family:'Bebas Neue', sans-serif; font-size:clamp(2.8rem,5vw,4.5rem); line-height:1; margin-bottom:2rem; }
+  .kurzy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.04); }
+  .kurz-card { background: var(--black); padding:2.5rem 2rem; position:relative; overflow:hidden; transition:background 0.3s; }
+  .kurz-card:hover { background: var(--gray); }
+  .kurz-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:var(--red); transition:height 0.3s; }
+  .kurz-card:hover::before { height:100%; }
+  .kurz-cat { font-family:'Bebas Neue', sans-serif; font-size:3.5rem; line-height:1; color:rgba(255,255,255,0.07); position:absolute; top:1rem; right:1.5rem; letter-spacing:0.05em; transition:color 0.3s; }
+  .kurz-card:hover .kurz-cat { color:rgba(214,43,43,0.15); }
+  .kurz-icon { font-size:1.6rem; margin-bottom:1rem; }
+  .kurz-name { font-weight:700; font-size:1.1rem; margin-bottom:0.6rem; }
+  .kurz-desc { font-size:0.88rem; color:rgba(245,242,236,0.55); line-height:1.6; margin-bottom:1.5rem; }
+  .kurz-meta { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .kurz-meta-item { font-size:0.78rem; color:var(--muted); }
+  .kurz-meta-item strong { color:var(--white); font-weight:500; display:block; }
+  .preco-layout { display:grid; grid-template-columns:1fr 2fr; gap:4rem; align-items:start; }
+  .preco-intro { font-size:1rem; line-height:1.8; color:rgba(245,242,236,0.65); }
+  .features-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+  .feature { border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; }
+  .feature-num { font-family:'Bebas Neue', sans-serif; font-size:2.5rem; color:var(--red); line-height:1; margin-bottom:0.5rem; }
+  .feature-title { font-weight:600; font-size:0.95rem; margin-bottom:0.4rem; }
+  .feature-text { font-size:0.85rem; color:rgba(245,242,236,0.55); line-height:1.6; }
+  #kontakt { background: var(--black); }
+  .kontakt-layout { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .info-block { margin-bottom:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .info-block:last-child { border-bottom:none; }
+  .info-label { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+  .info-value { font-size:1.05rem; font-weight:500; color:var(--white); line-height:1.6; }
+  .info-value a { color:var(--red); }
+  .map-placeholder { background: var(--gray); border:1px solid rgba(255,255,255,0.07); border-radius:2px; height:220px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem; color:var(--muted); font-size:0.85rem; margin-top:2rem; }
+  .map-placeholder span { font-size:2rem; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width:100%;
+    background:var(--gray);
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    font-size:0.95rem;
+    font-weight:300;
+    padding:0.85rem 1rem;
+    border-radius:2px;
+    outline:none;
+    transition:border-color 0.2s, box-shadow 0.2s;
+    appearance:none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(214,43,43,0.12); }
+  .form-group textarea { resize:vertical; min-height:130px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-note { font-size:0.85rem; color:var(--muted); margin-top:0.25rem; }
+  footer { background: var(--gray); padding:2.5rem 4rem; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:1rem; }
+  .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.06em; }
+  .footer-logo span { color:var(--red); }
+  footer p { font-size:0.8rem; color:var(--muted); }
+  .form-status { margin-top:1rem; font-size:0.9rem; color:#9fd7a8; }
+  .form-error { color:#ff7a7a; }
+  @media (max-width: 900px) {
+    nav { padding:1rem 1.5rem; }
+    .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; padding:7rem 1.5rem 3rem; }
+    .hero-visual { display:none; }
+    section { padding:4rem 1.5rem; }
+    .preco-layout, .kontakt-layout { grid-template-columns:1fr; gap:2rem; }
+    footer { padding:2rem 1.5rem; flex-direction:column; text-align:center; }
+    .features-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">TOMŠA <span>AUTO</span>ŠKOLA</a>
+  <ul class="nav-links">
+    <li><a href="#kurzy">Kurzy</a></li>
+    <li><a href="#preco">Prečo my</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#kontakt" class="nav-cta">Rezervovať</a></li>
+  </ul>
+</nav>
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rezervácia kurzov s emailom</div>
+    <h1>Naučíme vás <em>jazdiť</em> bezpečne.</h1>
+    <p class="hero-desc">Plne funkčná stránka rezervácie s odoslaním údajov priamo na e-mail <strong>janislavlav@gmail.com</strong>. Vyberte kurz, vyplňte údaje a odošlite žiadosť jednoduchým spôsobom.</p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-primary">Rezervovať kurz</a>
+      <a href="#kurzy" class="btn-outline">Pozrite ponuku</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-title">Rýchly prehľad</div>
+      <div class="stat-row"><span class="stat-label">Email rezervácií</span><span class="stat-value">janislavlav@gmail.com</span></div>
+      <div class="stat-row"><span class="stat-label">Kurzy</span><span class="stat-value">B, C, D, AM, A</span></div>
+      <div class="stat-row"><span class="stat-label">Sídlo</span><span class="stat-value">Malacky</span></div>
+      <div class="stat-row"><span class="stat-label">Odpoveď</span><span class="stat-value">do 24 hodín</span></div>
+      <div class="badge">Online rezervácia</div>
+    </div>
+  </div>
+</section>
+<section id="kurzy">
+  <div class="section-label">Čo ponúkame</div>
+  <h2>Naše kurzy</h2>
+  <div class="kurzy-grid">
+    <div class="kurz-card">
+      <div class="kurz-cat">B</div>
+      <div class="kurz-icon">🚗</div>
+      <div class="kurz-name">Skupina B — Osobné vozidlá</div>
+      <div class="kurz-desc">Kurz pre začínajúcich aj pokročilých vodičov. Kompletná príprava na skúšky aj každodennú jazdu.</div>
+      <div class="kurz-meta"><div class="kurz-meta-item"><strong>Teória</strong>16 hodín</div><div class="kurz-meta-item"><strong>Prax</strong>30 hodín</div><div class="kurz-meta-item"><strong>Vek</strong>od 17 rokov</div></div>
+    </div>
+    <div class="kurz-card">
+      <div class="kurz-cat">C</div>
+      <div class="kurz-icon">🚛</div>
+      <div class="kurz-name">Skupina C — Nákladné vozidlá</div>
+      <div class="kurz-desc">Kurz pre vodičov s licenciou B, ktorí chcú viesť nákladné autá profesionálne.</div>
+      <div class="kurz-meta"><div class="kurz-meta-item"><strong>Podmienka</strong>sk. B</div><div class="kurz-meta-item"><strong>Vek</strong>od 18 rokov</div></div>
+    </div>
+    <div class="kurz-card">
+      <div class="kurz-cat">D</div>
+      <div class="kurz-icon">🚌</div>
+      <div class="kurz-name">Skupina D — Autobusy</div>
+      <div class="kurz-desc">Kurz pre budúcich vodičov autobusov s dôrazom na bezpečnosť a komfort cestujúcich.</div>
+      <div class="kurz-meta"><div class="kurz-meta-item"><strong>Podmienka</strong>sk. B</div><div class="kurz-meta-item"><strong>Vek</strong>od 21 rokov</div></div>
+    </div>
+    <div class="kurz-card">
+      <div class="kurz-cat">AM</div>
+      <div class="kurz-icon">🛵</div>
+      <div class="kurz-name">Skupina AM — Mopedy</div>
+      <div class="kurz-desc">Kurz pre mopedy a malé motocykle. Ideálne pre mladých vodičov od 15 rokov.</div>
+      <div class="kurz-meta"><div class="kurz-meta-item"><strong>Vek</strong>od 15 rokov</div></div>
+    </div>
+  </div>
+</section>
+<section id="preco">
+  <div class="preco-layout">
+    <div>
+      <div class="section-label">Naše výhody</div>
+      <h2>Prečo si vybrať nás?</h2>
+      <p class="preco-intro">Sme spoľahlivá autoškola v Malackách s individuálnym prístupom. Rezervácia cez email je rýchla a funguje okamžite s vašimi údajmi.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><div class="feature-num">01</div><div class="feature-title">Skúsení inštruktori</div><div class="feature-text">Individuálny prístup a dlhoročná prax v školení vodičov.</div></div>
+      <div class="feature"><div class="feature-num">02</div><div class="feature-title">Moderné vozidlá</div><div class="feature-text">Školiace vozidlá pripravené na bezpečný výcvik v meste aj mimo neho.</div></div>
+      <div class="feature"><div class="feature-num">03</div><div class="feature-title">Flexibilné termíny</div><div class="feature-text">Prispôsobíme hodiny vašim potrebám: ráno, popoludní aj večer.</div></div>
+      <div class="feature"><div class="feature-num">04</div><div class="feature-title">Vysoká úspešnosť</div><div class="feature-text">Naši žiaci absolvujú skúšky s vysokou úspešnosťou.</div></div>
+    </div>
+  </div>
+</section>
+<section id="kontakt">
+  <div class="section-label">Kde nás nájdete</div>
+  <h2>Rezervácia & Kontakt</h2>
+  <div class="kontakt-layout">
+    <div class="kontakt-info">
+      <div class="info-block"><div class="info-label">Spoločnosť</div><div class="info-value">Tomša Autoškola spol. s r.o.</div></div>
+      <div class="info-block"><div class="info-label">Adresa</div><div class="info-value">Kláštorné námestie č. 7<br>901 01 Malacky</div></div>
+      <div class="info-block"><div class="info-label">Email</div><div class="info-value"><a href="mailto:janislavlav@gmail.com">janislavlav@gmail.com</a></div></div>
+      <div class="info-block"><div class="info-label">Telefón</div><div class="info-value"><a href="tel:+421915953730">0915 953 730</a></div></div>
+      <div class="map-placeholder"><span>📍</span>Kláštorné námestie č. 7, Malacky</div>
+    </div>
+    <div>
+      <form id="reservation-form" action="https://formspree.io/f/xeenjkqk" method="POST">
+        <input type="hidden" name="_subject" value="Rezervácia kurzu - Tomša Autoškola">
+        <input type="hidden" name="_gotcha" style="display:none">
+        <div style="margin-bottom:1.8rem;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.05em;margin-bottom:0.3rem;">Rezervujte svoj kurz</div>
+          <p style="font-size:0.85rem;color:var(--muted);">Odošlite rezerváciu priamo na potvrdený email. Ak máte vlastný Formspree účet, zmeňte prosím ID formulára v akcii.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="firstName">Meno</label><input id="firstName" name="firstName" type="text" placeholder="Ján" required></div>
+          <div class="form-group"><label for="lastName">Priezvisko</label><input id="lastName" name="lastName" type="text" placeholder="Novák" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="phone">Telefón</label><input id="phone" name="phone" type="tel" placeholder="0900 000 000" required></div>
+          <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jan@email.sk" required></div>
+        </div>
+        <div class="form-group"><label for="course">Vyberte kurz</label><select id="course" name="course" required>
+            <option value="">— Vyberte skupinu —</option>
+            <option value="Skupina B — Osobné vozidlá">Skupina B — Osobné vozidlá</option>
+            <option value="Skupina C — Nákladné vozidlá">Skupina C — Nákladné vozidlá</option>
+            <option value="Skupina D — Autobusy">Skupina D — Autobusy</option>
+            <option value="Skupina AM — Mopedy">Skupina AM — Mopedy</option>
+            <option value="Iné / Mám otázku">Iné / Mám otázku</option>
+          </select></div>
+        <div class="form-group"><label for="message">Správa</label><textarea id="message" name="message" placeholder="Napíšte nám, čo potrebujete..." rows="5"></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;">Odoslať rezerváciu</button>
+        <div id="form-feedback" class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">TOMŠA <span>AUTO</span>ŠKOLA</div>
+  <p>Kláštorné námestie č. 7 · 901 01 Malacky</p>
+  <p>© 2025 Tomša Autoškola spol. s r.o.</p>
+</footer>
+<script>
+  const form = document.getElementById('reservation-form');
+  const feedback = document.getElementById('form-feedback');
+  const formEndpoint = 'https://formspree.io/f/xeenjkqk';
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    feedback.textContent = '';
+    feedback.classList.remove('form-error');
+
+    const data = new FormData(form);
+    const firstName = data.get('firstName').trim();
+    const lastName = data.get('lastName').trim();
+    const phone = data.get('phone').trim();
+    const email = data.get('email').trim();
+    const course = data.get('course');
+    const message = data.get('message').trim();
+
+    if (!firstName || !lastName || !phone || !email || !course) {
+      feedback.textContent = 'Vyplňte prosím všetky povinné položky.';
+      feedback.classList.add('form-error');
+      return;
+    }
+
+    data.set('_replyto', email);
+    data.set('_subject', `Rezervácia kurzu - ${course}`);
+
+    try {
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        feedback.textContent = 'Rezervácia bola odoslaná. Skontrolujte si potvrdenie emailom.';
+        form.reset();
+      } else {
+        const result = await response.json();
+        feedback.textContent = result.error || 'Nastala chyba pri odosielaní. Skúste to prosím znova.';
+        feedback.classList.add('form-error');
+      }
+    } catch (error) {
+      feedback.textContent = 'Chyba pri odosielaní. Skontrolujte internetové pripojenie.';
+      feedback.classList.add('form-error');
+    }
+  });
+</script>
+</body>
+</html>
